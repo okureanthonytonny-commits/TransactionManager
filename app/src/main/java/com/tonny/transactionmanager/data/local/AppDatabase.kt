@@ -1,0 +1,56 @@
+// data/local/AppDatabase.kt
+package com.tonny.transactionmanager.data.local
+
+import android.content.Context
+import androidx.room.Database
+import androidx.room.Room
+import androidx.room.RoomDatabase
+import com.tonny.transactionmanager.data.local.daos.*
+import com.tonny.transactionmanager.data.local.entities.*
+import androidx.sqlite.db.SupportSQLiteDatabase
+
+@Database(
+    entities = [
+        User::class,
+        Profile::class,
+        TransactionSession::class,
+        ProductLog::class,
+        PaymentLog::class
+    ],
+    version = 1,
+    exportSchema = false
+)
+abstract class AppDatabase : RoomDatabase() {
+
+    abstract fun userDao(): UserDao
+    abstract fun profileDao(): ProfileDao
+    abstract fun transactionSessionDao(): TransactionSessionDao
+    abstract fun productLogDao(): ProductLogDao
+    abstract fun paymentLogDao(): PaymentLogDao
+
+    companion object {
+        @Volatile
+        private var INSTANCE: AppDatabase? = null
+
+        fun getInstance(context: Context): AppDatabase {
+            return INSTANCE ?: synchronized(this) {
+                Room.databaseBuilder(
+                    context.applicationContext,
+                    AppDatabase::class.java,
+                    "maize_mill.db"
+                )
+                    .addCallback(object : RoomDatabase.Callback() {
+                        override fun onCreate(db: SupportSQLiteDatabase) {
+                            super.onCreate(db)
+                            // Insert a default user on first database creation
+                            db.execSQL(
+                                "INSERT INTO users (username, password_hash, is_active, created_at) " +
+                                        "VALUES ('admin', 'placeholder', 1, ${System.currentTimeMillis()})"
+                            )
+                        }
+                    })
+                    .build().also { INSTANCE = it }
+            }
+        }
+    }
+}

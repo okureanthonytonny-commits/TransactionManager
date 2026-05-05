@@ -1,0 +1,102 @@
+package com.tonny.transactionmanager.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.tonny.transactionmanager.data.local.AppDatabase
+import com.tonny.transactionmanager.data.local.entities.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
+
+class TransactionViewModel(private val db: AppDatabase) : ViewModel() {
+
+    // --- Profiles ---
+    val allProfiles: Flow<List<Profile>> = db.profileDao().getAll()
+
+    fun insertProfile(displayName: String, phoneNumber: String?) {
+        viewModelScope.launch {
+            db.profileDao().insert(Profile(displayName = displayName, phoneNumber = phoneNumber))
+        }
+    }
+
+    fun deleteProfile(id: Int) {
+        viewModelScope.launch { db.profileDao().softDelete(id) }
+    }
+
+    // --- Sessions ---
+    val allSessions: Flow<List<TransactionSession>> = db.transactionSessionDao().getAll()
+
+    fun insertSession(type: String, profileId: Int?, recordedBy: Int) {
+        viewModelScope.launch {
+            db.transactionSessionDao().insert(
+                TransactionSession(type = type, profileId = profileId, recordedBy = recordedBy)
+            )
+        }
+    }
+
+    fun deleteSession(id: Int) {
+        viewModelScope.launch { db.transactionSessionDao().softDelete(id) }
+    }
+
+    // --- Product Logs ---
+    fun getProductLogs(sessionId: Int): Flow<List<ProductLog>> =
+        db.productLogDao().getBySession(sessionId)
+
+    fun insertProductLog(
+        sessionId: Int,
+        productName: String,
+        quantityKg: Float,
+        unitPrice: Long,
+        recordedBy: Int
+    ) {
+        viewModelScope.launch {
+            db.productLogDao().insert(
+                ProductLog(
+                    sessionId = sessionId,
+                    productName = productName,
+                    quantityKg = quantityKg,
+                    unitPrice = unitPrice,
+                    recordedBy = recordedBy
+                )
+            )
+        }
+    }
+
+    fun voidProductLog(id: Int) {
+        viewModelScope.launch { db.productLogDao().softDelete(id) }
+    }
+
+    // --- Payment Logs ---
+    fun getPaymentLogs(sessionId: Int): Flow<List<PaymentLog>> =
+        db.paymentLogDao().getBySession(sessionId)
+
+    fun insertPaymentLog(sessionId: Int, amount: Long, method: String, recordedBy: Int) {
+        viewModelScope.launch {
+            db.paymentLogDao().insert(
+                PaymentLog(
+                    sessionId = sessionId,
+                    amount = amount,
+                    method = method,
+                    recordedBy = recordedBy
+                )
+            )
+        }
+    }
+
+    fun voidPaymentLog(id: Int) {
+        viewModelScope.launch { db.paymentLogDao().softDelete(id) }
+    }
+
+    // --- Balance Calculation ---
+    fun calculateBalance(
+        productLogs: List<ProductLog>,
+        paymentLogs: List<PaymentLog>
+    ): Long {
+        val totalValue = productLogs
+            .filter { !it.isRejected }
+            .sumOf { (it.quantityKg * it.unitPrice).toLong() }
+
+        val totalPaid = paymentLogs.sumOf { it.amount }
+
+        return totalValue - totalPaid
+    }
+}
