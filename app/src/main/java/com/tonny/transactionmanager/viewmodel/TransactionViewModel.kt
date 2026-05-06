@@ -99,4 +99,18 @@ class TransactionViewModel(private val db: AppDatabase) : ViewModel() {
 
         return totalValue - totalPaid
     }
+
+    // --- Unit Cost Management ---
+    fun updateDefaultPrice(old: UnitCost, newPrice: Long) {
+        viewModelScope.launch {
+            db.unitCostDao().softDelete(old.id)
+            db.unitCostDao().insert(
+                UnitCost(
+                    productName = old.productName,
+                    unitPrice = newPrice,
+                    recordedBy = 1
+                )
+            )
+        }
+    }
 }

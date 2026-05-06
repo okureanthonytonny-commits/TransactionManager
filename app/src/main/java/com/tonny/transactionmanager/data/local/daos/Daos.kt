@@ -66,3 +66,18 @@ interface PaymentLogDao {
     @Query("UPDATE payment_logs SET is_active = 0 WHERE id = :id")
     suspend fun softDelete(id: Int)
 }
+
+@Dao
+interface UnitCostDao {
+    @Insert
+    suspend fun insert(cost: UnitCost): Long
+
+    @Query("SELECT * FROM unit_costs WHERE product_name = :productName AND is_active = 1 LIMIT 1")
+    suspend fun getByProductName(productName: String): UnitCost?
+
+    @Query("UPDATE unit_costs SET is_active = 0 WHERE id = :id")
+    suspend fun softDelete(id: Int)
+
+    @Query("SELECT * FROM unit_costs WHERE is_active = 1 ORDER BY created_at DESC")
+    fun getAll(): Flow<List<UnitCost>>
+}

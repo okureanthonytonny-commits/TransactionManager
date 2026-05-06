@@ -1,4 +1,4 @@
-# Maize Mill Brief v1.4 — The "Digital Ledger" Model
+# Maize Mill Brief v1.3 — The "Digital Ledger" Model
 
 ## User Workflow (Priority: Speed & Accuracy)
 1. **The Entry:** Direct entry of Product + Weight.

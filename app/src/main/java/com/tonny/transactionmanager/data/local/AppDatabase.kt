@@ -15,9 +15,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         Profile::class,
         TransactionSession::class,
         ProductLog::class,
-        PaymentLog::class
+        PaymentLog::class,
+        UnitCost::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -27,6 +28,8 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun transactionSessionDao(): TransactionSessionDao
     abstract fun productLogDao(): ProductLogDao
     abstract fun paymentLogDao(): PaymentLogDao
+    abstract fun unitCostDao(): UnitCostDao
+
 
     companion object {
         @Volatile
@@ -43,10 +46,10 @@ abstract class AppDatabase : RoomDatabase() {
                         override fun onCreate(db: SupportSQLiteDatabase) {
                             super.onCreate(db)
                             // Insert a default user on first database creation
-                            db.execSQL(
-                                "INSERT INTO users (username, password_hash, is_active, created_at) " +
-                                        "VALUES ('admin', 'placeholder', 1, ${System.currentTimeMillis()})"
-                            )
+                            db.execSQL("INSERT INTO users (username, password_hash, is_active, created_at) " + "VALUES ('admin', 'placeholder', 1, ${System.currentTimeMillis()})")
+                            db.execSQL("INSERT INTO unit_costs (product_name, unit_price, recorded_by, is_active, created_at) VALUES ('Flour', 2000, 1, 1, ${System.currentTimeMillis()})")
+                            db.execSQL("INSERT INTO unit_costs (product_name, unit_price, recorded_by, is_active, created_at) VALUES ('Bran', 800, 1, 1, ${System.currentTimeMillis()})")
+                            db.execSQL("INSERT INTO unit_costs (product_name, unit_price, recorded_by, is_active, created_at) VALUES ('Raw Grain', 600, 1, 1, ${System.currentTimeMillis()})")
                         }
                     })
                     .build().also { INSTANCE = it }

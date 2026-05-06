@@ -78,3 +78,13 @@ data class PaymentLog(
     @ColumnInfo(name = "is_active") val isActive: Boolean = true,
     @ColumnInfo(name = "created_at") val createdAt: Long = System.currentTimeMillis()
 )
+
+@Entity(tableName = "unit_costs")
+data class UnitCost(
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,
+    @ColumnInfo(name = "product_name") val productName: String, // "Flour", "Bran", "Raw Grain"
+    @ColumnInfo(name = "unit_price") val unitPrice: Long,       // current default UGX/kg
+    @ColumnInfo(name = "recorded_by") val recordedBy: Int,
+    @ColumnInfo(name = "is_active") val isActive: Boolean = true,
+    @ColumnInfo(name = "created_at") val createdAt: Long = System.currentTimeMillis()
+)
