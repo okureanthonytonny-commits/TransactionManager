@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.transactionmanager"
+    namespace = "com.tonny.transactionmanager"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.transactionmanager"
+        applicationId = "com.tonny.transactionmanager"
         minSdk = 35
         targetSdk = 36
         versionCode = 1
@@ -37,6 +37,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
