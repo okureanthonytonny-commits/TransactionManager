@@ -8,6 +8,8 @@ import androidx.room.RoomDatabase
 import com.tonny.transactionmanager.data.local.daos.*
 import com.tonny.transactionmanager.data.local.entities.*
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.tonny.transactionmanager.BuildConfig
+
 
 @Database(
     entities = [
@@ -37,10 +39,12 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
+                val dbName = if (BuildConfig.DEBUG) "maize_mill_dev.db" else "maize_mill.db"
+
                 Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
-                    "maize_mill.db"
+                    dbName
                 )
                     .addCallback(object : RoomDatabase.Callback() {
                         override fun onCreate(db: SupportSQLiteDatabase) {
