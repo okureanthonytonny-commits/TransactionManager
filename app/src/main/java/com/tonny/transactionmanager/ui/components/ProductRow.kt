@@ -16,10 +16,20 @@ data class ProductRowState(
     val product: String = "Flour",
     val weightInput: String = "",
     val unitCostInput: String = "",
+    val subtotalInput: String = "",
 ) {
-    val weight: Float get() = weightInput.toFloatOrNull() ?: 0f
+    val weight: Float get() = when {
+        weightInput.isNotEmpty() -> weightInput.toFloatOrNull() ?: 0f
+        subtotalInput.isNotEmpty() && unitCostInput.isNotEmpty() ->
+            ((subtotalInput.toLongOrNull() ?: 0L) /
+                    (unitCostInput.toLongOrNull() ?: 1L)).toFloat()
+        else -> 0f
+    }
     val unitCost: Long get() = unitCostInput.toLongOrNull() ?: 0L
-    val subtotal: Long get() = (weight * unitCost).toLong()
+    val subtotal: Long get() = when {
+        subtotalInput.isNotEmpty() -> subtotalInput.toLongOrNull() ?: 0L
+        else -> (weight * unitCost).toLong()
+    }
 }
 
 @Composable
