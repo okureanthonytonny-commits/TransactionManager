@@ -21,8 +21,8 @@ data class ProductRowState(
     val weight: Float get() = when {
         weightInput.isNotEmpty() -> weightInput.toFloatOrNull() ?: 0f
         subtotalInput.isNotEmpty() && unitCostInput.isNotEmpty() ->
-            ((subtotalInput.toLongOrNull() ?: 0L) /
-                    (unitCostInput.toLongOrNull() ?: 1L)).toFloat()
+            ((subtotalInput.toLongOrNull() ?: 0L).toFloat() /
+                    (unitCostInput.toLongOrNull() ?: 1L))
         else -> 0f
     }
     val unitCost: Long get() = unitCostInput.toLongOrNull() ?: 0L
