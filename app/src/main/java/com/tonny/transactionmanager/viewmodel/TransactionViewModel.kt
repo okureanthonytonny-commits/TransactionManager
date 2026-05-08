@@ -6,6 +6,7 @@ import com.tonny.transactionmanager.data.local.AppDatabase
 import com.tonny.transactionmanager.data.local.entities.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
+import androidx.room.withTransaction
 
 class TransactionViewModel(private val db: AppDatabase) : ViewModel() {
 
@@ -25,12 +26,10 @@ class TransactionViewModel(private val db: AppDatabase) : ViewModel() {
     // --- Sessions ---
     val allSessions: Flow<List<TransactionSession>> = db.transactionSessionDao().getAll()
 
-    fun insertSession(type: String, profileId: Int?, recordedBy: Int) {
-        viewModelScope.launch {
-            db.transactionSessionDao().insert(
-                TransactionSession(type = type, profileId = profileId, recordedBy = recordedBy)
-            )
-        }
+    suspend fun insertSession(type: String, profileId: Int?, recordedBy: Int): Long {
+        return db.transactionSessionDao().insert(
+            TransactionSession(type = type, profileId = profileId, recordedBy = recordedBy)
+        )
     }
 
     fun deleteSession(id: Int) {
@@ -41,24 +40,22 @@ class TransactionViewModel(private val db: AppDatabase) : ViewModel() {
     fun getProductLogs(sessionId: Int): Flow<List<ProductLog>> =
         db.productLogDao().getBySession(sessionId)
 
-    fun insertProductLog(
+    suspend fun insertProductLog(
         sessionId: Int,
         productName: String,
         quantityKg: Float,
         unitPrice: Long,
         recordedBy: Int
-    ) {
-        viewModelScope.launch {
-            db.productLogDao().insert(
-                ProductLog(
-                    sessionId = sessionId,
-                    productName = productName,
-                    quantityKg = quantityKg,
-                    unitPrice = unitPrice,
-                    recordedBy = recordedBy
-                )
+    ): Long {
+        return db.productLogDao().insert(
+            ProductLog(
+                sessionId = sessionId,
+                productName = productName,
+                quantityKg = quantityKg,
+                unitPrice = unitPrice,
+                recordedBy = recordedBy
             )
-        }
+        )
     }
 
     fun voidProductLog(id: Int) {
@@ -69,17 +66,15 @@ class TransactionViewModel(private val db: AppDatabase) : ViewModel() {
     fun getPaymentLogs(sessionId: Int): Flow<List<PaymentLog>> =
         db.paymentLogDao().getBySession(sessionId)
 
-    fun insertPaymentLog(sessionId: Int, amount: Long, method: String, recordedBy: Int) {
-        viewModelScope.launch {
-            db.paymentLogDao().insert(
-                PaymentLog(
-                    sessionId = sessionId,
-                    amount = amount,
-                    method = method,
-                    recordedBy = recordedBy
-                )
+    suspend fun insertPaymentLog(sessionId: Int, amount: Long, method: String, recordedBy: Int): Long {
+        return db.paymentLogDao().insert(
+            PaymentLog(
+                sessionId = sessionId,
+                amount = amount,
+                method = method,
+                recordedBy = recordedBy
             )
-        }
+        )
     }
 
     fun voidPaymentLog(id: Int) {
@@ -101,6 +96,50 @@ class TransactionViewModel(private val db: AppDatabase) : ViewModel() {
     }
 
     // --- Unit Cost Management ---
+    val allUnitCosts: Flow<List<UnitCost>> = db.unitCostDao().getAll()
+
+    suspend fun getUnitCostByProductName(productName: String): UnitCost? {
+        return db.unitCostDao().getByProductName(productName)
+    }
+
+    suspend fun saveLedgerTransaction(
+        profileId: Int?, productName: String,
+        weight: Float,
+        unitPrice: Long,
+        amountReceived: Long,
+        recordedBy: Int = 1
+    ) {
+        db.withTransaction {
+            // 1. Create Session
+            val sessionId = db.transactionSessionDao().insert(
+                TransactionSession(type = "SALE", profileId = profileId, recordedBy = recordedBy)
+            ).toInt()
+
+            // 2. Log Product
+            db.productLogDao().insert(
+                ProductLog(
+                    sessionId = sessionId,
+                    productName = productName,
+                    quantityKg = weight,
+                    unitPrice = unitPrice,
+                    recordedBy = recordedBy
+                )
+            )
+
+            // 3. Log Payment (if any)
+            if (amountReceived > 0) {
+                db.paymentLogDao().insert(
+                    PaymentLog(
+                        sessionId = sessionId,
+                        amount = amountReceived,
+                        method = "CASH",
+                        recordedBy = recordedBy
+                    )
+                )
+            }
+        }
+    }
+
     fun updateDefaultPrice(old: UnitCost, newPrice: Long) {
         viewModelScope.launch {
             db.unitCostDao().softDelete(old.id)
