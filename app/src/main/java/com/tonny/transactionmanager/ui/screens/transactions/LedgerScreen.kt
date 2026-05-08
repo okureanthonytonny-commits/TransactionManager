@@ -99,7 +99,7 @@ fun LedgerScreen(
         ) {
             Text("Save Transaction")
         }
-
+        Spacer(modifier = Modifier.height(40.dp))
         if (isDebt && selectedProfile == null) {
             Text(
                 "Select a profile to record debt/balance",
@@ -189,7 +189,7 @@ fun ProductRow(
                     readOnly = true,
                     label = { Text("Product") },
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-                    modifier = Modifier.exposedDropdownSize(),
+                    modifier = Modifier.menuAnchor().exposedDropdownSize(),
                     colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors()
                 )
                 ExposedDropdownMenu(

@@ -11,6 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
+private val PRODUCTS = listOf("Flour", "Bran", "Raw Grain")
+private val TYPES = listOf("SALE", "PURCHASE")
 data class ProductRowState(
     val type: String = "SALE",
     val product: String = "Flour",
@@ -39,8 +41,6 @@ fun ProductRow(
     defaultUnitCost: (String) -> Long,
     onRemove: () -> Unit
 ) {
-    val types = listOf("SALE", "PURCHASE")
-    val products = listOf("Flour", "Bran", "Raw Grain")
 
     var typeExpanded by remember { mutableStateOf(false) }
     var productExpanded by remember { mutableStateOf(false) }
@@ -68,7 +68,7 @@ fun ProductRow(
                     expanded = typeExpanded,
                     onDismissRequest = { typeExpanded = false }
                 ) {
-                    types.forEach { type ->
+                    TYPES.forEach { type ->
                         DropdownMenuItem(
                             text = { Text(type) },
                             onClick = {
@@ -92,7 +92,7 @@ fun ProductRow(
                     expanded = productExpanded,
                     onDismissRequest = { productExpanded = false }
                 ) {
-                    products.forEach { product ->
+                    PRODUCTS.forEach { product ->
                         DropdownMenuItem(
                             text = { Text(product) },
                             onClick = {

@@ -81,18 +81,18 @@ fun OpenSessionScreen(
 
         Spacer(modifier = Modifier.weight(1f))
 
-        Button(
-            onClick = {
-                viewModel.insertSession(
-                    type = selectedType,
-                    profileId = selectedProfile?.id,
-                    recordedBy = 1 // hardcoded for now, auth comes later
-                )
-                // TODO: navigate to session detail after insert
-            },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Open Session")
-        }
+//        Button(
+//            onClick = {
+//                viewModel.insertSession(
+//                    type = selectedType,
+//                    profileId = selectedProfile?.id,
+//                    recordedBy = 1 // hardcoded for now, auth comes later
+//                )
+//                // TODO: navigate to session detail after insert
+//            },
+//            modifier = Modifier.fillMaxWidth()
+//        ) {
+//            Text("Open Session")
+//        }
     }
 }

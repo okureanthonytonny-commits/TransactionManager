@@ -14,6 +14,8 @@ import com.tonny.transactionmanager.ui.components.CashModule
 import com.tonny.transactionmanager.viewmodel.TransactionViewModel
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
+import com.tonny.transactionmanager.data.local.entities.Profile
+import com.tonny.transactionmanager.ui.components.ProfilePickerBottomSheet
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -28,8 +30,13 @@ fun LedgerScreen_v2(
     var rows by remember { mutableStateOf(listOf(ProductRowState())) }
     var amountInInput by remember { mutableStateOf("") }
 
-    val saleTotal = rows.filter { it.type == "SALE" }.sumOf { it.subtotal }
-    val purchaseTotal = rows.filter { it.type == "PURCHASE" }.sumOf { it.subtotal }
+    val profiles by viewModel.allProfiles.collectAsState(initial = emptyList())
+    var selectedProfile by remember { mutableStateOf<Profile?>(null) }
+    var showProfileSheet by remember { mutableStateOf(false) }
+    var showConfirmDialog by remember { mutableStateOf(false) }
+
+    val saleTotal by remember { derivedStateOf { rows.filter { it.type == "SALE" }.sumOf { it.subtotal } } }
+    val purchaseTotal by remember { derivedStateOf { rows.filter { it.type == "PURCHASE" }.sumOf { it.subtotal } } }
 
     Scaffold(
         topBar = {
@@ -43,6 +50,18 @@ fun LedgerScreen_v2(
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ){
+
+                    Button(
+                        onClick = {
+                            val diff = (amountInInput.toLongOrNull() ?: 0L) - (saleTotal - purchaseTotal)
+                            if (diff != 0L) showProfileSheet = true
+                            else showConfirmDialog = true
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Save Transaction")
+                    }
+
                     CashModule(
                         saleTotal = saleTotal,
                         purchaseTotal = purchaseTotal,
@@ -86,5 +105,20 @@ fun LedgerScreen_v2(
                 )
             }
         }
+    }
+
+    if (showProfileSheet) {
+        ProfilePickerBottomSheet(
+            profiles = profiles,
+            onProfileSelected = { profile ->
+                selectedProfile = profile
+                showProfileSheet = false
+                showConfirmDialog = true
+            },
+            onCreateProfile = { name, phone ->
+                viewModel.insertProfile(name, phone)
+            },
+            onDismiss = { showProfileSheet = false }
+        )
     }
 }
