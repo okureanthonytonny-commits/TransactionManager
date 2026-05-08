@@ -12,7 +12,10 @@ import com.tonny.transactionmanager.ui.components.ProductRow
 import com.tonny.transactionmanager.ui.components.ProductRowState
 import com.tonny.transactionmanager.ui.components.CashModule
 import com.tonny.transactionmanager.viewmodel.TransactionViewModel
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.ExperimentalMaterial3Api
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LedgerScreen_v2(
     viewModel: TransactionViewModel
@@ -22,31 +25,50 @@ fun LedgerScreen_v2(
     fun defaultUnitCost(product: String): Long =
         unitCosts.find { it.productName == product }?.unitPrice ?: 0L
 
-    var rows by remember {
-        mutableStateOf(listOf(ProductRowState()))
-    }
-
+    var rows by remember { mutableStateOf(listOf(ProductRowState())) }
     var amountInInput by remember { mutableStateOf("") }
 
-    // Math
-    val saleTotal = rows
-        .filter { it.type == "SALE" }
-        .sumOf { it.subtotal }
+    val saleTotal = rows.filter { it.type == "SALE" }.sumOf { it.subtotal }
+    val purchaseTotal = rows.filter { it.type == "PURCHASE" }.sumOf { it.subtotal }
 
-    val purchaseTotal = rows
-        .filter { it.type == "PURCHASE" }
-        .sumOf { it.subtotal }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Text("Ledger", style = MaterialTheme.typography.headlineMedium)
-
+    Scaffold(
+        topBar = {
+            TopAppBar(title = { Text("Ledger") })
+        },
+        bottomBar = {
+            Surface(tonalElevation = 2.dp) {
+                Column (
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ){
+                    CashModule(
+                        saleTotal = saleTotal,
+                        purchaseTotal = purchaseTotal,
+                        amountInInput = amountInInput,
+                        onAmountInChange = { amountInInput = it }
+                    )
+                    HorizontalDivider()
+                    OutlinedButton(
+                        onClick = { rows = rows + ProductRowState() },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp)
+                            .padding(bottom = 25.dp)
+                            .height(50.dp)
+                    ) {
+                        Text("+ Add Item")
+                    }
+                }
+            }
+        }
+    ) { innerPadding ->
         LazyColumn(
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             itemsIndexed(rows) { index, row ->
@@ -62,25 +84,7 @@ fun LedgerScreen_v2(
                         }
                     }
                 )
-                HorizontalDivider()
             }
         }
-
-        // Add row button
-        OutlinedButton(
-            onClick = { rows = rows + ProductRowState() },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("+ Add Item")
-        }
-
-        // Math summary
-        HorizontalDivider()
-        CashModule(
-            saleTotal = saleTotal,
-            purchaseTotal = purchaseTotal,
-            amountInInput = amountInInput,
-            onAmountInChange = { amountInInput = it }
-        )
     }
 }
