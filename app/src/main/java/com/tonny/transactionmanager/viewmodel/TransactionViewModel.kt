@@ -122,7 +122,7 @@ class TransactionViewModel(private val db: AppDatabase) : ViewModel() {
                     ProductLog(
                         sessionId = sessionId,
                         productName = row.product,
-                        quantityKg = row.weight,
+                        quantityKg = row.signedWeight,
                         unitPrice = row.unitCost,
                         recordedBy = recordedBy
                     )
