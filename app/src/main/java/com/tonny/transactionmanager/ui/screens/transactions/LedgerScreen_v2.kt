@@ -15,6 +15,7 @@ import com.tonny.transactionmanager.viewmodel.TransactionViewModel
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.tonny.transactionmanager.data.local.entities.Profile
+import com.tonny.transactionmanager.ui.components.ConfirmationDialog
 import com.tonny.transactionmanager.ui.components.ProfilePickerBottomSheet
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -119,6 +120,21 @@ fun LedgerScreen_v2(
                 viewModel.insertProfile(name, phone)
             },
             onDismiss = { showProfileSheet = false }
+        )
+    }
+
+    if (showConfirmDialog) {
+        ConfirmationDialog(
+            rows = rows,
+            amountIn = amountInInput.toLongOrNull() ?: 0L,
+            saleTotal = saleTotal,
+            purchaseTotal = purchaseTotal,
+            selectedProfile = selectedProfile,
+            onConfirm = {
+                // save logic comes next
+                showConfirmDialog = false
+            },
+            onDismiss = { showConfirmDialog = false }
         )
     }
 }
