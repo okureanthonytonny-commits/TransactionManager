@@ -4,6 +4,8 @@ package com.tonny.transactionmanager.ui.components
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -101,7 +103,8 @@ fun ProductRow(
                                 onStateChange(
                                     state.copy(
                                         product = product,
-                                        unitCostInput = defaultUnitCost(product).toString()
+                                        unitCostInput = defaultUnitCost(product).toString(),
+                                        subtotalInput = ""
                                     )
                                 )
                                 productExpanded = false
@@ -113,7 +116,10 @@ fun ProductRow(
 
             // Remove button
             TextButton(onClick = onRemove) {
-                Text("✕")
+                Icon(
+                    imageVector = Icons.Default.Close,
+                    contentDescription = "Remove"
+                )
             }
         }
 
@@ -123,33 +129,41 @@ fun ProductRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             OutlinedTextField(
-                value = state.weightInput,
-                onValueChange = { onStateChange(state.copy(weightInput = it)) },
-                label = { Text("kg") },
+                value = if (state.weightInput.isEmpty() && state.subtotalInput.isNotEmpty() && state.unitCostInput.isNotEmpty()) {
+                    "%.2f".format(state.weight)
+                } else state.weightInput,
+                onValueChange = { onStateChange(state.copy(weightInput = it, subtotalInput = "")) },
+                label = { Text("Weight") },
+                placeholder = { Text("kg") },
                 modifier = Modifier.weight(1f),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                singleLine = true
+                singleLine = true,
+                shape = MaterialTheme.shapes.medium
             )
 
             OutlinedTextField(
                 value = state.unitCostInput,
-                onValueChange = { onStateChange(state.copy(unitCostInput = it)) },
-                label = { Text("UGX/kg") },
+                onValueChange = { onStateChange(state.copy(unitCostInput = it, subtotalInput = "")) },
+                label = { Text("Unit price") },
+                placeholder = { Text("UGX") },
                 modifier = Modifier.weight(1f),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                singleLine = true
+                singleLine = true,
+                shape = MaterialTheme.shapes.medium
             )
 
-            Column(
+            OutlinedTextField(
+                value = if (state.subtotalInput.isEmpty() && state.weightInput.isNotEmpty() && state.unitCostInput.isNotEmpty()) {
+                    state.subtotal.toString()
+                } else state.subtotalInput,
+                onValueChange = { onStateChange(state.copy(subtotalInput = it, weightInput = ""))},
+                label = { Text("Subtotal")},
+                placeholder = { Text("UGX") },
                 modifier = Modifier.weight(1f),
-                horizontalAlignment = Alignment.End
-            ) {
-                Text("Subtotal", style = MaterialTheme.typography.labelSmall)
-                Text(
-                    "UGX ${state.subtotal}",
-                    style = MaterialTheme.typography.titleSmall
-                )
-            }
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                singleLine = true,
+                shape = MaterialTheme.shapes.medium
+            )
         }
     }
 }
