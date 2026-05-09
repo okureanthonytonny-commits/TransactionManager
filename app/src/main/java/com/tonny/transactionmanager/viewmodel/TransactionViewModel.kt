@@ -7,6 +7,7 @@ import com.tonny.transactionmanager.data.local.entities.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import androidx.room.withTransaction
+import kotlinx.coroutines.flow.first
 
 class TransactionViewModel(private val db: AppDatabase) : ViewModel() {
 
@@ -103,35 +104,37 @@ class TransactionViewModel(private val db: AppDatabase) : ViewModel() {
     }
 
     suspend fun saveLedgerTransaction(
-        profileId: Int?, productName: String,
-        weight: Float,
-        unitPrice: Long,
-        amountReceived: Long,
+        profileId: Int?,
+        rows: List<com.tonny.transactionmanager.ui.components.ProductRowState>,
+        amountIn: Long,
         recordedBy: Int = 1
     ) {
         db.withTransaction {
-            // 1. Create Session
-            val sessionId = db.transactionSessionDao().insert(
-                TransactionSession(type = "SALE", profileId = profileId, recordedBy = recordedBy)
-            ).toInt()
-
-            // 2. Log Product
-            db.productLogDao().insert(
-                ProductLog(
-                    sessionId = sessionId,
-                    productName = productName,
-                    quantityKg = weight,
-                    unitPrice = unitPrice,
-                    recordedBy = recordedBy
+            rows.filter { it.subtotal > 0 }.forEach { row ->
+                val sessionId = db.transactionSessionDao().insert(
+                    TransactionSession(
+                        type = row.type,
+                        profileId = profileId,
+                        recordedBy = recordedBy
+                    )
+                ).toInt()
+                db.productLogDao().insert(
+                    ProductLog(
+                        sessionId = sessionId,
+                        productName = row.product,
+                        quantityKg = row.weight,
+                        unitPrice = row.unitCost,
+                        recordedBy = recordedBy
+                    )
                 )
-            )
-
-            // 3. Log Payment (if any)
-            if (amountReceived > 0) {
+            }
+            if (amountIn > 0) {
+                val firstSessionId = db.transactionSessionDao()
+                    .getAll().first().firstOrNull()?.id ?: return@withTransaction
                 db.paymentLogDao().insert(
                     PaymentLog(
-                        sessionId = sessionId,
-                        amount = amountReceived,
+                        sessionId = firstSessionId,
+                        amount = amountIn,
                         method = "CASH",
                         recordedBy = recordedBy
                     )
