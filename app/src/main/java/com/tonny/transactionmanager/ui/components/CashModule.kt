@@ -17,7 +17,7 @@ fun CashModule(
     amountInInput: String,
     onAmountInChange: (String) -> Unit
 ) {
-    val netOwed: Long = saleTotal - purchaseTotal
+    val netOwed: Long = saleTotal + purchaseTotal
     val amountIn: Long = amountInInput.toLongOrNull() ?: 0L
     val diff: Long = amountIn - netOwed
 
@@ -50,7 +50,7 @@ fun CashModule(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Net Owed", style = MaterialTheme.typography.titleMedium)
+            Text("Net", style = MaterialTheme.typography.titleMedium)
             Text("UGX $netOwed", style = MaterialTheme.typography.titleMedium)
         }
 
