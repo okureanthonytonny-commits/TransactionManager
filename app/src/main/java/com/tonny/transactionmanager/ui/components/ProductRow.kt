@@ -27,10 +27,12 @@ data class ProductRowState(
                     (unitCostInput.toLongOrNull() ?: 1L))
         else -> 0f
     }
+
+    val signedWeight: Float get() = if (type == "PURCHASE") -weight else weight
     val unitCost: Long get() = unitCostInput.toLongOrNull() ?: 0L
     val subtotal: Long get() = when {
         subtotalInput.isNotEmpty() -> subtotalInput.toLongOrNull() ?: 0L
-        else -> (weight * unitCost).toLong()
+        else -> (signedWeight * unitCost).toLong()
     }
 }
 
