@@ -56,16 +56,6 @@ fun CashModule(
 
         HorizontalDivider()
 
-        // Cash input
-        OutlinedTextField(
-            value = amountInInput,
-            onValueChange = onAmountInChange,
-            label = { Text("Amount Received") },
-            modifier = Modifier.fillMaxWidth(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true
-        )
-
         // Result
         when {
             amountIn == 0L -> Unit
@@ -98,5 +88,15 @@ fun CashModule(
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             )
         }
+
+        // Cash input
+        OutlinedTextField(
+            value = amountInInput,
+            onValueChange = onAmountInChange,
+            label = { Text("Amount Received") },
+            modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true
+        )
     }
 }
