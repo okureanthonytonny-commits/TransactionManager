@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.tonny.transactionmanager.ui.screens.transactions.OpenSessionScreen
+import com.tonny.transactionmanager.ui.screens.transactions.LedgerScreen_v2
 import com.tonny.transactionmanager.viewmodel.TransactionViewModel
 
 class MainActivity : ComponentActivity() {
@@ -24,9 +24,11 @@ class MainActivity : ComponentActivity() {
         })[TransactionViewModel::class.java]
 
         setContent {
-            OpenSessionScreen(
+            LedgerScreen_v2(
                 viewModel = viewModel,
-                onSessionOpened = {}
+//                onTransactionSaved = {
+//                    // Transaction saved logic here
+//                }
             )
         }
     }
