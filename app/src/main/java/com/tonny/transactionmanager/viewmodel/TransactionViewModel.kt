@@ -110,14 +110,15 @@ class TransactionViewModel(private val db: AppDatabase) : ViewModel() {
         recordedBy: Int = 1
     ) {
         db.withTransaction {
-            rows.filter { it.subtotal > 0 }.forEach { row ->
-                val sessionId = db.transactionSessionDao().insert(
-                    TransactionSession(
-                        type = row.type,
-                        profileId = profileId,
-                        recordedBy = recordedBy
-                    )
-                ).toInt()
+            val sessionId = db.transactionSessionDao().insert(
+                TransactionSession(
+                    type = "MIXED",
+                    profileId = profileId,
+                    recordedBy = recordedBy
+                )
+            ).toInt()
+
+            rows.filter { it.weight > 0 && it.unitCost > 0 }.forEach { row ->
                 db.productLogDao().insert(
                     ProductLog(
                         sessionId = sessionId,
@@ -128,12 +129,11 @@ class TransactionViewModel(private val db: AppDatabase) : ViewModel() {
                     )
                 )
             }
+
             if (amountIn > 0) {
-                val firstSessionId = db.transactionSessionDao()
-                    .getAll().first().firstOrNull()?.id ?: return@withTransaction
                 db.paymentLogDao().insert(
                     PaymentLog(
-                        sessionId = firstSessionId,
+                        sessionId = sessionId,
                         amount = amountIn,
                         method = "CASH",
                         recordedBy = recordedBy
