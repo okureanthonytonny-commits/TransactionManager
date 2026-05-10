@@ -56,7 +56,7 @@ fun LedgerScreen_v2(
 
                     Button(
                         onClick = {
-                            val diff = (amountInInput.toLongOrNull() ?: 0L) - (saleTotal - purchaseTotal)
+                            val diff = (amountInInput.toLongOrNull() ?: 0L) - (saleTotal + purchaseTotal)
                             if (diff != 0L) showProfileSheet = true
                             else showConfirmDialog = true
                         },
