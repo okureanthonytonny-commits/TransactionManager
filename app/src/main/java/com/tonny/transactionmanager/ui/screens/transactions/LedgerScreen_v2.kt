@@ -17,12 +17,14 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import com.tonny.transactionmanager.data.local.entities.Profile
 import com.tonny.transactionmanager.ui.components.ConfirmationDialog
 import com.tonny.transactionmanager.ui.components.ProfilePickerBottomSheet
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LedgerScreen_v2(
     viewModel: TransactionViewModel
 ) {
+    val scope = rememberCoroutineScope()
     val unitCosts by viewModel.allUnitCosts.collectAsState(initial = emptyList())
 
     fun defaultUnitCost(product: String): Long =
@@ -131,7 +133,13 @@ fun LedgerScreen_v2(
             purchaseTotal = purchaseTotal,
             selectedProfile = selectedProfile,
             onConfirm = {
-                // save logic comes next
+                scope.launch {
+                    viewModel.saveLedgerTransaction(
+                        profileId = selectedProfile?.id,
+                        rows = rows,
+                        amountIn = amountInInput.toLongOrNull() ?: 0L
+                    )
+                }
                 showConfirmDialog = false
             },
             onDismiss = { showConfirmDialog = false }
