@@ -18,7 +18,7 @@ fun ConfirmationDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val netOwed = saleTotal - purchaseTotal
+    val netOwed = saleTotal + purchaseTotal
     val diff = amountIn - netOwed
 
     AlertDialog(
@@ -43,7 +43,7 @@ fun ConfirmationDialog(
                 HorizontalDivider()
 
                 // Product rows
-                rows.filter { it.subtotal > 0 }.forEach { row ->
+                rows.filter { it.unitCost > 0 && it.weight > 0 }.forEach { row ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
