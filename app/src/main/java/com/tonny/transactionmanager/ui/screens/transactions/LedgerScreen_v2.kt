@@ -139,6 +139,10 @@ fun LedgerScreen_v2(
                         rows = rows,
                         amountIn = amountInInput.toLongOrNull() ?: 0L
                     )
+                    rows = listOf(ProductRowState())
+                    amountInInput = ""
+                    selectedProfile = null
+                    showConfirmDialog = false
                 }
                 showConfirmDialog = false
             },
