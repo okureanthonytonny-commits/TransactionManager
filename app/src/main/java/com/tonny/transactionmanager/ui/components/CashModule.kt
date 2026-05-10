@@ -3,6 +3,8 @@ package com.tonny.transactionmanager.ui.components
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -69,6 +71,15 @@ fun CashModule(
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
+                IconButton(
+                    onClick = { onAmountInChange(netOwed.toString()) },modifier = Modifier.size(32.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Check,
+                        contentDescription = "Settle exact amount",
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
             }
             diff < 0L -> Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -80,6 +91,15 @@ fun CashModule(
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.error
                 )
+                IconButton(
+                    onClick = { onAmountInChange(netOwed.toString()) },modifier = Modifier.size(32.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Check,
+                        contentDescription = "Settle exact amount",
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
             }
             else -> Text(
                 "Settled",
