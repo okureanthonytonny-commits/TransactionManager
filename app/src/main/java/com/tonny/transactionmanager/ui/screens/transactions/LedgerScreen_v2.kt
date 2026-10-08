@@ -12,8 +12,6 @@ import com.tonny.transactionmanager.ui.components.ProductRow
 import com.tonny.transactionmanager.ui.components.ProductRowState
 import com.tonny.transactionmanager.ui.components.CashModule
 import com.tonny.transactionmanager.viewmodel.TransactionViewModel
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
 import com.tonny.transactionmanager.data.local.entities.Profile
 import com.tonny.transactionmanager.ui.components.ConfirmationDialog
 import com.tonny.transactionmanager.ui.components.ProfilePickerBottomSheet
