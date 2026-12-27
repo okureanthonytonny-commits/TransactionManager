@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-27",
+  "head": "2a9210b",
+  "items": [
+    {
+      "topics": ["design"],
+      "tags": ["docs", "decision"],
+      "conclusion": "docs/ideas.md is the current design; the maize_mill_brief files are older",
+      "refs": ["774f1cf"]
+    },
+    {
+      "topics": ["license"],
+      "tags": ["chore", "implementation"],
+      "conclusion": "Added an all-rights-reserved LICENSE",
+      "refs": ["c29f6b1"]
+    },
+    {
+      "topics": ["process"],
+      "tags": ["docs", "implementation"],
+      "conclusion": "Added CONTRIBUTING.md with session summary, branch and commit rules",
+      "refs": ["2a9210b"]
+    }
+  ]
+}
