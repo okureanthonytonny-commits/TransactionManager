@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-28",
+  "head": "24fa52d",
+  "items": [
+    {
+      "topics": ["process"],
+      "tags": ["chore", "implementation"],
+      "conclusion": "Task tracking moved from docs/issues.md to GitHub Issues",
+      "refs": ["24fa52d", "#1", "#11"]
+    },
+    {
+      "topics": ["design"],
+      "tags": ["docs", "decision"],
+      "conclusion": "The app only handles transactions, which are changes in ownership; docs cleanup pending",
+      "refs": ["#12"]
+    },
+    {
+      "topics": ["design"],
+      "tags": ["docs", "decision"],
+      "conclusion": "Documents feature moves to a later version; docs cleanup pending",
+      "refs": ["#13", "#7"]
+    }
+  ]
+}
