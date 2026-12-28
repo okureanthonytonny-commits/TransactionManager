@@ -2,7 +2,7 @@
 
 ## Current design
 `docs/ideas.md` is the current design. The `maize_mill_brief*` files are older.
-Task status lives in `docs/issues.md`.
+Task status lives in GitHub Issues.
 
 ## At session start
 Read the latest file in `session_summaries/`, if there is one.
