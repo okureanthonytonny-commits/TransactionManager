@@ -1,3 +1,5 @@
+> Replaced by `ideas.md`. Kept for history.
+
 # Maize Mill Record Management System
 ## Architecture Brief — MVP v1.4 — The "Digital Ledger" Model
 

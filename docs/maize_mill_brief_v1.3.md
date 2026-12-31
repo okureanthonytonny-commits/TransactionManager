@@ -1,3 +1,5 @@
+> Replaced by `ideas.md`. Kept for history.
+
 # Maize Mill Brief v1.3 — The "Digital Ledger" Model
 
 ## User Workflow (Priority: Speed & Accuracy)
