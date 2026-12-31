@@ -3,6 +3,7 @@
 ## Current design
 `docs/ideas.md` is the current design. The `maize_mill_brief*` files are older.
 Task status lives in GitHub Issues.
+Before changing the database, read `docs/database.md`.
 
 ## At session start
 Read the latest file in `session_summaries/`, if there is one.
