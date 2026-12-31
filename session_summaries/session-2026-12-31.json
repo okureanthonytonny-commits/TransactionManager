@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-31",
+  "head": "265e072",
+  "items": [
+    {
+      "topics": ["process"],
+      "tags": ["chore", "implementation"],
+      "conclusion": "Added issues for docs reorganisation, tests, patchx TOML and a CONTRIBUTING.md schema",
+      "detail": "TOML vs YAML is to be handled in a patchx issue",
+      "refs": ["#14", "#15", "#16", "#17"]
+    },
+    {
+      "topics": ["design"],
+      "tags": ["docs", "implementation"],
+      "conclusion": "Documents moved to a later version and old briefs marked as replaced",
+      "refs": ["81ef975", "265e072", "#13", "#10"]
+    },
+    {
+      "topics": ["design"],
+      "tags": ["docs", "decision"],
+      "conclusion": "Milling is a priced service; held flour and bran are unpriced kg balances",
+      "detail": "Cash instead of flour at a milling-day price is left for later",
+      "refs": ["499e111", "#12"]
+    },
+    {
+      "topics": ["design"],
+      "tags": ["docs", "decision"],
+      "conclusion": "Weights step by 0.5 kg; money is whole shillings, rounded per line",
+      "refs": ["7f7f154"]
+    },
+    {
+      "topics": ["schema"],
+      "tags": ["docs", "implementation"],
+      "conclusion": "Database change rules are in docs/database.md, linked from CONTRIBUTING.md",
+      "detail": "Refine when something breaks",
+      "refs": ["0e6bbbc", "532a77e"]
+    }
+  ]
+}
