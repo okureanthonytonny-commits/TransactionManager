@@ -46,10 +46,21 @@ All IDs are UUIDs, so data from sibling apps can be merged.
 - `replaces_id` points to the old record, which is kept but not counted
 
 ## Version 1
-Profiles, transactions, bag entry, balances, correction history, backup.
+- Search: opens ready to type; a name shows balance and history
+- New entry: name, product rows (including milling), money paid now
+- Mistakes: void and re-enter, the old row is kept
+- Opening balances: tagged `opening`, not counted as money paid that day
+
+## Before shipping
+- Automatic periodic CSV export of all tables with IDs
+- A copy must be able to leave the phone
+
+## Moving from a book
+Stop writing in the book, use the app, add old records gradually.
+Balances, credits and debts per profile first (recommended, not enforced).
 
 ## Later
-Photos, OCR after a handwriting test, loans and interest, electricity usage, documents.
+Bag entry, correction screen with tags, photos, OCR after a handwriting test, loans and interest, electricity usage, documents.
 
 ## Reuse from TransactionManager
 - Keep: UI, product rows, default prices, void and re-enter
