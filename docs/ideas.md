@@ -2,6 +2,7 @@
 
 ## Goal
 Replace a maize miller's handwritten record book.
+The app records ownership changes, services and goods held for customers.
 
 ## Constraints
 - Android, offline, simple UI
@@ -18,9 +19,10 @@ All IDs are UUIDs, so data from sibling apps can be merged.
     sessions:     id, profile_id?, datetime
     transactions: id, session_id, item_id, amount, unit_value?, replaces_id?, tag?, metadata? (json)
 
-- Items: money, maize, flour, bran, beans
+- Items: money, maize, flour, bran, beans, milling
 - A session is one deal or activity with its transactions
-- A session with no profile is the mill's own activity, such as milling
+- Milling is a service: amount is the input maize, unit_value is the charge per kg
+- The mill's own milling is not recorded
 - Transaction metadata: bag weights, wet, rejected kg, texture
 
 ## Units
@@ -29,7 +31,9 @@ All IDs are UUIDs, so data from sibling apps can be merged.
 
 ## Signs and balance
 - `+` into the mill's hands, `-` out of them
-- unit_value is empty when ownership does not change
+- Services the mill gives are `-`
+- unit_value is empty for goods that move without changing ownership
+- Held flour and bran are pre-filled from milling percentages and can be edited
 - Money balance: sum of the values of a profile's priced transactions
 - Positive: mill owes them. Negative: they owe the mill
 - Unpriced goods keep a kg balance per item
