@@ -34,6 +34,8 @@ All IDs are UUIDs, so data from sibling apps can be merged.
 - Services the mill gives are `-`
 - unit_value is empty for goods that move without changing ownership
 - Held flour and bran are pre-filled from milling percentages and can be edited
+- Weights are entered in steps of 0.5 kg; estimates are rounded to the same step
+- unit_value is whole shillings; each line's value is rounded to the nearest shilling
 - Money balance: sum of the values of a profile's priced transactions
 - Positive: mill owes them. Negative: they owe the mill
 - Unpriced goods keep a kg balance per item
