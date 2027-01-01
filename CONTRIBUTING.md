@@ -6,11 +6,11 @@ Task status lives in GitHub Issues.
 Before changing the database, read `docs/database.md`.
 
 ## At session start
-Read the latest file in `session_summaries/`, if there is one.
+Read the latest file in `docs/session_summaries/`, if there is one.
 Read `conclusion` before `detail`.
 
 ## Session summaries
-One file per session: `session_summaries/session-YYYY-MM-DD.json`
+One file per session: `docs/session_summaries/session-NNNN.json` (zero-padded; the date goes inside)
 
 ~~~json
 {
