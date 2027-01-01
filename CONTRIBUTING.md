@@ -32,6 +32,7 @@ One file per session: `docs/session_summaries/session-NNNN.json` (zero-padded; t
 - `tags`: one kind, then one stage.
   - kind: `feat`, `bug`, `docs`, `chore`
   - stage: `idea`, `diagnosis`, `decision`, `mitigation`, `implementation`, `fix`
+- `refs`: issue numbers, PR numbers or commit hashes. Link only what is on `main`, instead of repeating it.
 
 ## Branches and commits
 - Branch: `type/short-topic`, such as `docs/v2-design`
