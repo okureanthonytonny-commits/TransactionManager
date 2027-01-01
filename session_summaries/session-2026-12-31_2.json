@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-31",
+  "head": "4c20512",
+  "items": [
+    {
+      "topics": ["design"],
+      "tags": ["docs", "decision"],
+      "conclusion": "Version 1 is search, new entry and balances; backup waits, CSV export comes before shipping",
+      "detail": "Room stays the store. Old book records are added gradually, balances first",
+      "refs": ["4c20512"]
+    },
+    {
+      "topics": ["design"],
+      "tags": ["docs", "decision"],
+      "conclusion": "UI sketches go in docs/ui/sketch/ and the screen flow in docs/ui/flow/draft_1.json, next session",
+      "detail": "Gemini's mockups and JSON are drafts, to be trimmed to the v1 screens",
+      "refs": []
+    }
+  ]
+}
