@@ -1,7 +1,7 @@
 # Contributing
 
 ## Current design
-`docs/ideas.md` is the current design. The `maize_mill_brief*` files are older.
+`docs/ideas.md` is the current design.
 Task status lives in GitHub Issues.
 Before changing the database, read `docs/database.md`.
 
