@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CONTRIBUTING.md outline",
+  "type": "array",
+  "prefixItems": [
+    { "const": "Where to look" },
+    { "const": "At session start" },
+    { "const": "Session summaries" },
+    { "const": "Issues" },
+    { "const": "Branches and commits" }
+  ],
+  "items": false,
+  "minItems": 5
+}

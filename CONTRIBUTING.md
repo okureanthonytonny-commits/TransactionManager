@@ -1,6 +1,8 @@
 # Contributing
 
-## Current design
+Section order: [outline](docs/schemas/contributing.schema.json).
+
+## Where to look
 `README.md` describes the app and the version 1 scope.
 Task status lives in GitHub Issues.
 Before changing the database, read `docs/database.md`.
@@ -23,6 +25,11 @@ Check before committing a summary:
     pip install "jsonschema<4.18"
     python scripts/check_summaries.py
 
+## Issues
+- Title: `type(scope): summary`, scope optional
+- More than one step: a `- [ ]` checklist in the body, one line per step in the same format
+
 ## Branches and commits
 - Branch: `type/short-topic`, such as `docs/v2-design`
 - Commit: `type(scope): summary`, scope optional
+- Recommended for file edits: `patchx` ([install](https://github.com/okureanthonytonny-commits/patchx#install)). Run `patchx --help` for usage, or `patchx --help schema|ops|states|examples`. It commits and pushes, so stay on your branch and try `--dry-run` first.
