@@ -1,0 +1,20 @@
+{
+  "date": "2027-01-02",
+  "head": "912dbd4",
+  "items": [
+    {
+      "topics": ["bookkeeping", "schema"],
+      "tags": ["docs", "implementation"],
+      "conclusion": "Session summaries have a JSON Schema, checked by scripts/check_summaries.py",
+      "detail": "refs is optional and may be empty; jsonschema is capped below 4.18 to avoid a Rust build in Termux",
+      "refs": ["f47510c", "#17"]
+    },
+    {
+      "topics": ["bookkeeping"],
+      "tags": ["docs", "implementation"],
+      "conclusion": "CONTRIBUTING.md follows a section outline, has issue title and checklist rules, and recommends patchx",
+      "detail": "The outline schema is a reference only; checking headings was judged unnecessary",
+      "refs": ["912dbd4", "#17"]
+    }
+  ]
+}
