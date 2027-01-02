@@ -1,0 +1,20 @@
+{
+  "date": "2027-01-02",
+  "head": "5ac285d",
+  "items": [
+    {
+      "topics": ["bookkeeping"],
+      "tags": ["chore", "implementation"],
+      "conclusion": "Session summaries are numbered under docs/session_summaries/, and CONTRIBUTING.md has a refs rule",
+      "detail": "Rules compared with the patchx repo; its index and PR rules were left out",
+      "refs": ["0169698", "ff6d40e"]
+    },
+    {
+      "topics": ["bookkeeping", "design"],
+      "tags": ["docs", "implementation"],
+      "conclusion": "README.md holds the goal and v1 scope, docs/database.md holds the design rules, and undecided work is in issues",
+      "detail": "Old briefs and ideas.md were removed; git history keeps them",
+      "refs": ["ab62342", "0f02aa0", "a52afc8", "5ac285d", "#11", "#19"]
+    }
+  ]
+}
