@@ -1,7 +1,7 @@
 # Contributing
 
 ## Current design
-`docs/ideas.md` is the current design.
+`README.md` describes the app and the version 1 scope.
 Task status lives in GitHub Issues.
 Before changing the database, read `docs/database.md`.
 
