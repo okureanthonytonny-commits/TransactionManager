@@ -12,27 +12,16 @@ Read `conclusion` before `detail`.
 ## Session summaries
 One file per session: `docs/session_summaries/session-NNNN.json` (zero-padded; the date goes inside)
 
-~~~json
-{
-  "date": "YYYY-MM-DD",
-  "head": "short commit hash",
-  "items": [
-    {
-      "topics": ["schema"],
-      "tags": ["docs", "decision"],
-      "conclusion": "One line that makes sense on its own",
-      "detail": "Optional",
-      "refs": ["commit hash or issue number"]
-    }
-  ]
-}
-~~~
+Fields and allowed tags are in [the schema](docs/schemas/session_summary.schema.json).
 
+- `conclusion`: one line that makes sense on its own
 - `topics`: short lowercase keys. Reuse one before adding one.
-- `tags`: one kind, then one stage.
-  - kind: `feat`, `bug`, `docs`, `chore`
-  - stage: `idea`, `diagnosis`, `decision`, `mitigation`, `implementation`, `fix`
-- `refs`: issue numbers, PR numbers or commit hashes. Link only what is on `main`, instead of repeating it.
+- `refs`: link only what is on `main`, instead of repeating it.
+
+Check before committing a summary:
+
+    pip install "jsonschema<4.18"
+    python scripts/check_summaries.py
 
 ## Branches and commits
 - Branch: `type/short-topic`, such as `docs/v2-design`
